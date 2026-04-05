@@ -1,0 +1,126 @@
+@model IEnumerable<WebThucHanh.Models.Category>
+
+@{
+    ViewData["Title"] = "Category Management";
+}
+
+<div class="container py-5">
+    <div class="glass-header d-flex justify-content-between align-items-center mb-4 p-4">
+        <div>
+            <h1 class="display-6 fw-bold text-gradient mb-0">Category Management</h1>
+            <p class="text-muted small mb-0">Organize and manage your product groupings</p>
+        </div>
+        <a asp-action="Create" class="btn btn-premium">
+            <i class="fas fa-plus me-2"></i>New Category
+        </a>
+    </div>
+
+    <div class="glass-card overflow-hidden">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Category Name</th>
+                    <th>Vietnamese Name</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="ps-4 fw-bold text-primary">@item.Id</td>
+                        <td class="fw-medium">@item.Name</td>
+                        <td>@item.NameVn</td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info rounded-pill me-2">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-pill">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --premium-primary: #6366f1;
+            --premium-secondary: #a855f7;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--premium-primary), var(--premium-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--premium-primary), var(--premium-secondary));
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            color: white;
+        }
+
+        .table thead th {
+            background: rgba(243, 244, 246, 0.5);
+            border-bottom: none;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding-top: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .btn-outline-info:hover, .btn-outline-danger:hover {
+            color: white;
+        }
+    </style>
+}

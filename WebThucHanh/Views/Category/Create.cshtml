@@ -1,0 +1,106 @@
+@model WebThucHanh.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="glass-card p-5">
+                <div class="mb-4 text-center">
+                    <h2 class="fw-bold text-gradient">New Category</h2>
+                    <p class="text-muted small">Enter the details for the new product category</p>
+                </div>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="form-floating mb-4">
+                        <input asp-for="Id" class="form-control glass-input" placeholder="Category ID" />
+                        <label asp-for="Id">Category ID (e.g. C01)</label>
+                        <span asp-validation-for="Id" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input asp-for="Name" class="form-control glass-input" placeholder="Category Name" />
+                        <label asp-for="Name">Category Name</label>
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input asp-for="NameVn" class="form-control glass-input" placeholder="Tên tiếng Việt" />
+                        <label asp-for="NameVn">Vietnamese Name</label>
+                        <span asp-validation-for="NameVn" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-3 pt-3">
+                        <button type="submit" class="btn btn-premium btn-lg py-3">
+                            <i class="fas fa-save me-2"></i>Create Category
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-muted">
+                            Cancel and go back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --premium-primary: #6366f1;
+            --premium-secondary: #a855f7;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--premium-primary), var(--premium-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+            border-color: var(--premium-primary);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, var(--premium-primary), var(--premium-secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            color: white;
+        }
+    </style>
+}
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

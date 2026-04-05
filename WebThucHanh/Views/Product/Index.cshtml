@@ -1,0 +1,150 @@
+@model IEnumerable<WebThucHanh.Models.Product>
+
+@{
+    ViewData["Title"] = "Superior Catalog - Product Management";
+}
+
+<div class="container py-6">
+    <!-- Header & Search/Filter Section -->
+    <div class="catalog-header mb-5 d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-4 border-bottom border-indigo-100 pb-5">
+        <div>
+            <h6 class="text-indigo fw-black tracking-widest uppercase small mb-2">Our Collection</h6>
+            <h1 class="display-3 fw-black text-dark tracking-tighter mb-0">Premium Catalog</h1>
+        </div>
+        
+        <div class="d-flex flex-column gap-3 align-items-md-end">
+            <a asp-action="Create" class="btn btn-premium-indigo px-5 py-3 rounded-pill fw-black shadow-lg">
+                <i class="fas fa-plus-circle me-2"></i>Create New Product
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="glass-filter mb-5 p-4 rounded-4 shadow-sm border border-indigo-50 bg-white">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-bold text-muted uppercase tracking-wider ps-2">Search by Name</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-pill ps-3"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" name="searchString" value="@ViewData["CurrentSearch"]" class="form-control border-start-0 rounded-end-pill py-2" placeholder="Find a product..." />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label small fw-bold text-muted uppercase tracking-wider ps-2">Product Category</label>
+                <select name="categoryId" class="form-select rounded-pill py-2" asp-items="ViewBag.Categories">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-dark w-100 py-2 rounded-pill fw-bold">
+                    <i class="fas fa-filter me-2"></i>Filter Results
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="row g-4 g-lg-5">
+        @foreach (var item in Model)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="product-card-v3 h-100 animate-fade-in-up">
+                    <div class="card-media-wrapper position-relative overflow-hidden mb-4 rounded-4 bg-white shadow-card">
+                        @if (!item.Available)
+                        {
+                            <span class="badge-out">Out of Stock</span>
+                        }
+                        
+                        <a asp-action="Details" asp-route-id="@item.Id">
+                            <img src="~/@item.Image" class="img-fluid product-img-hero p-4" alt="@item.Name" />
+                        </a>
+
+                        <div class="card-overlay-actions d-flex flex-column gap-2">
+                            <button class="btn-icon-white shadow-sm" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn-icon-white shadow-sm" title="Quick View"><i class="far fa-eye"></i></a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn-icon-white shadow-sm text-info" title="Edit"><i class="fas fa-pen"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn-icon-white shadow-sm text-danger" title="Delete"><i class="fas fa-trash-alt"></i></a>
+                        </div>
+
+                        <button class="btn-add-cart w-100 py-3 uppercase fw-black small">
+                            <i class="fas fa-shopping-bag me-2"></i>ADD TO CART
+                        </button>
+                    </div>
+
+                    <div class="card-content px-2 text-center">
+                        <div class="price-stack mb-2">
+                            <span class="text-indigo fw-black fs-5">$@item.UnitPrice.ToString("N2")</span>
+                        </div>
+                        <h3 class="product-title fs-6 fw-bold mb-3">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="text-dark text-decoration-none hover-indigo">@item.Name</a>
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --p-indigo: #4f46e5;
+            --p-indigo-600: #4338ca;
+            --bg-body: #f8fafc;
+        }
+
+        body { background: var(--bg-body); font-family: 'Inter', sans-serif; }
+        .py-6 { padding-top: 5rem; padding-bottom: 5rem; }
+        .fw-black { font-weight: 900; }
+        .tracking-tighter { letter-spacing: -0.05em; }
+        
+        .shadow-card { box-shadow: 0 10px 25px -10px rgba(0,0,0,0.05); }
+        .product-card-v3 { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .product-card-v3:hover { transform: translateY(-10px); }
+
+        .card-media-wrapper { transition: all 0.4s; aspect-ratio: 1/1; display:flex; align-items:center; justify-content:center; }
+        .card-media-wrapper:hover { box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12); }
+
+        .badge-out {
+            position: absolute; top: 15px; left: 15px; z-index: 5;
+            background: #64748b; color: white; padding: 6px 12px;
+            font-size: 0.7rem; font-weight: 900; border-radius: 50px;
+            text-transform: uppercase; letter-spacing: 0.05em;
+        }
+
+        .product-img-hero { transition: transform 0.6s ease; max-height: 100%; object-fit: contain; }
+        .product-card-v3:hover .product-img-hero { transform: scale(1.1); }
+
+        .card-overlay-actions {
+            position: absolute; top: 15px; right: 15px; z-index: 5;
+            opacity: 0; transform: translateX(20px); transition: all 0.4s;
+        }
+        .product-card-v3:hover .card-overlay-actions { opacity: 1; transform: translateX(0); }
+
+        .btn-icon-white {
+            width: 40px; height: 40px; border-radius: 50%; border: none;
+            background: white; color: #1e293b; display: flex; align-items: center;
+            justify-content: center; transition: all 0.3s; text-decoration: none;
+        }
+        .btn-icon-white:hover { background: var(--p-indigo); color: white; transform: rotate(15deg); }
+
+        .btn-add-cart {
+            position: absolute; bottom: 0; left: 0; border: none;
+            background: #1e293b; color: white; opacity: 0;
+            transform: translateY(100%); transition: all 0.4s;
+        }
+        .product-card-v3:hover .btn-add-cart { opacity: 1; transform: translateY(0); }
+        .btn-add-cart:hover { background: var(--p-indigo-600); }
+
+        .product-title a { transition: color 0.3s; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .hover-indigo:hover { color: var(--p-indigo) !important; }
+
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out both; }
+        @@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-premium-indigo { background: var(--p-indigo); color: white; border: none; transition: all 0.4s; }
+        .btn-premium-indigo:hover { background: var(--p-indigo-600); transform: scale(1.05); color: white; }
+        
+        .glass-filter { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.8) !important; }
+    </style>
+}

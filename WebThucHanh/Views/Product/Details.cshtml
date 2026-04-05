@@ -1,0 +1,130 @@
+@model WebThucHanh.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name + " - Product Details";
+}
+
+<div class="product-details-page py-6">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="mb-5 animate-fade-in">
+            <ol class="breadcrumb bg-transparent p-0">
+                <li class="breadcrumb-item"><a asp-action="Index" class="text-muted text-decoration-none hover-indigo">Catalog</a></li>
+                <li class="breadcrumb-item"><span class="text-muted">@Model.Category?.Name</span></li>
+                <li class="breadcrumb-item active text-dark fw-bold">@Model.Name</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+            <!-- Product Image Section -->
+            <div class="col-lg-7">
+                <div class="glass-card p-2 rounded-5 overflow-hidden animate-slide-in-left shadow-2xl">
+                    <div class="main-image-wrapper p-4 bg-white rounded-5 position-relative">
+                        @if (!Model.Available)
+                        {
+                            <span class="badge-out-lg">Sold Out</span>
+                        }
+                        <img src="~/@Model.Image" class="img-fluid hero-img" alt="@Model.Name" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info Section -->
+            <div class="col-lg-5">
+                <div class="ps-lg-4 animate-slide-in-right">
+                    <div class="badge bg-indigo-soft text-indigo rounded-pill px-3 py-2 fw-bold small mb-3 uppercase tracking-wider">
+                        @Model.Category?.Name
+                    </div>
+                    
+                    <h1 class="display-4 fw-black text-dark tracking-tighter mb-3">@Model.Name</h1>
+                    
+                    <div class="rating-stars mb-4 d-flex align-items-center gap-2">
+                        <div class="stars text-warning fs-5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-muted small fw-bold">(120+ Reviews)</span>
+                    </div>
+
+                    <div class="pricing-stack mb-5 border-top border-bottom py-4">
+                        <div class="d-flex align-items-end gap-3 mb-2">
+                            <span class="h1 mb-0 fw-black text-dark">$@Model.UnitPrice.ToString("N2")</span>
+                        </div>
+                        <span class="text-success small fw-black"><i class="fas fa-check-circle me-1"></i>Tax included & Free Shipping</span>
+                    </div>
+
+                    <div class="description-area mb-5">
+                        <h6 class="text-muted uppercase small fw-black tracking-widest mb-3">Description</h6>
+                        <p class="text-secondary leading-relaxed fs-5">@Model.Description</p>
+                    </div>
+
+                    <div class="product-metadata mb-5 d-flex flex-wrap gap-4">
+                        <div class="meta-item">
+                            <span class="d-block text-muted small fw-bold uppercase px-1">Status</span>
+                            <span class="@(Model.Available ? "text-success" : "text-danger") fw-black fs-5">
+                                <i class="fas @(Model.Available ? "fa-cube" : "fa-times-circle") me-2"></i>@(Model.Available ? "In Stock" : "Unavailable")
+                            </span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="d-block text-muted small fw-bold uppercase px-1">Release Date</span>
+                            <span class="text-dark fw-black fs-5">@Model.ProductDate.ToString("MMMM dd, yyyy")</span>
+                        </div>
+                    </div>
+
+                    <div class="action-grid d-grid gap-3">
+                        <button class="btn btn-dark btn-lg py-3 rounded-pill fw-black shadow-lg hover-scale">
+                            <i class="fas fa-shopping-bag me-2"></i>ADD TO CART
+                        </button>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-indigo btn-lg flex-grow-1 py-3 rounded-pill fw-black">
+                                <i class="fas fa-edit me-2"></i>EDIT
+                            </a>
+                            <button class="btn btn-light btn-lg py-3 px-4 rounded-pill shadow-sm"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --p-indigo: #4f46e5;
+            --p-indigo-soft: #e0e7ff;
+        }
+
+        .py-6 { padding-top: 5rem; padding-bottom: 5rem; }
+        .fw-black { font-weight: 900; }
+        .tracking-tighter { letter-spacing: -0.05em; }
+        .bg-indigo-soft { background: var(--p-indigo-soft); }
+        .text-indigo { color: var(--p-indigo); }
+        
+        .glass-card { background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
+        
+        .main-image-wrapper { min-height: 500px; display: flex; align-items: center; justify-content: center; }
+        .hero-img { max-height: 400px; object-fit: contain; transform-origin: center; transition: transform 0.5s; }
+        .main-image-wrapper:hover .hero-img { transform: scale(1.05) rotate(2deg); }
+
+        .badge-out-lg {
+            position: absolute; top: 30px; left: 30px; z-index: 5;
+            background: #1e293b; color: white; padding: 10px 20px;
+            font-size: 0.9rem; font-weight: 900; border-radius: 50px;
+            text-transform: uppercase; letter-spacing: 0.1em;
+        }
+
+        .leading-relaxed { line-height: 1.8; }
+        .hover-indigo:hover { color: var(--p-indigo) !important; }
+        .btn-outline-indigo { border: 2px solid var(--p-indigo); color: var(--p-indigo); }
+        .btn-outline-indigo:hover { background: var(--p-indigo); color: white; }
+
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+        .animate-slide-in-left { animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .animate-slide-in-right { animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @@keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @@keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+}

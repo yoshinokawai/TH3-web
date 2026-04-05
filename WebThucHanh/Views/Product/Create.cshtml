@@ -1,0 +1,152 @@
+@model WebThucHanh.Models.Product
+
+@{
+    ViewData["Title"] = "Create New Product";
+}
+
+<div class="registration-page py-6">
+    <div class="container max-w-4xl">
+        <div class="glass-card p-5 rounded-5 shadow-2xl animate-fade-in-up">
+            <div class="row g-0 flex-column flex-lg-row">
+                <!-- Form Area -->
+                <div class="col-lg-7 p-4 p-md-5">
+                    <div class="form-header mb-5">
+                        <h6 class="text-indigo fw-black tracking-widest uppercase small mb-2">Inventory Management</h6>
+                        <h2 class="display-5 fw-black text-dark tracking-tighter">Register Product</h2>
+                    </div>
+
+                    <form asp-action="Create" enctype="multipart/form-data" class="premium-form">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="Name" class="form-control rounded-4 px-4" placeholder="Product Name" required />
+                            <label asp-for="Name" class="px-4">Product Name</label>
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="UnitPrice" type="number" step="0.01" class="form-control rounded-4 px-4" placeholder="Price" required />
+                                    <label asp-for="UnitPrice" class="px-4">Unit Price ($)</label>
+                                    <span asp-validation-for="UnitPrice" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="CategoryId" class="form-select rounded-4 px-4" asp-items="ViewBag.CategoryId">
+                                        <option value="">Select Category</option>
+                                    </select>
+                                    <label asp-for="CategoryId" class="px-4">Category</label>
+                                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <textarea asp-for="Description" class="form-control rounded-4 px-4 h-auto" placeholder="Description" rows="4" style="height: 120px;"></textarea>
+                            <label asp-for="Description" class="px-4">Description</label>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-muted uppercase tracking-wider ps-2">Product Thumbnail</label>
+                            <div class="upload-zone p-4 rounded-4 border-2 border-dashed border-indigo-200 bg-light-soft text-center position-relative transition-all hover-indigo-light">
+                                <input type="file" name="imageFile" id="imageInput" class="position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer" accept="image/*" />
+                                <div id="uploadPlaceholder">
+                                    <i class="fas fa-cloud-upload-alt fs-2 text-indigo mb-2"></i>
+                                    <p class="mb-0 small fw-bold text-secondary">Click or drag image to upload</p>
+                                </div>
+                                <div id="imagePreview" class="d-none">
+                                    <img id="previewImg" src="#" class="img-fluid rounded-3 shadow-sm max-h-150" alt="Preview" />
+                                    <button type="button" id="removeImg" class="btn btn-danger btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm"><i class="fas fa-times"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check form-switch mb-5 ps-5">
+                            <input asp-for="Available" class="form-check-input" type="checkbox" role="switch" checked>
+                            <label asp-for="Available" class="form-check-label fw-bold text-dark">Available for Sale</label>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <button type="submit" class="btn btn-dark btn-lg px-5 rounded-pill fw-black shadow-lg">SAVE PRODUCT</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5 rounded-pill fw-bold">CANCEL</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Guidance Info Area -->
+                <div class="col-lg-5 bg-indigo p-5 text-white rounded-end-5 d-none d-lg-flex flex-column justify-content-center">
+                    <div class="guide-item mb-5 animate-slide-in-right" style="animation-delay: 0.2s;">
+                        <span class="fs-1 fw-black opacity-20 d-block mb-2">01</span>
+                        <h4 class="fw-bold mb-3">Professional Listing</h4>
+                        <p class="opacity-75 leading-relaxed">Ensure your product name is descriptive and attracts attention. Use clear spacing and proper casing.</p>
+                    </div>
+                    <div class="guide-item mb-5 animate-slide-in-right" style="animation-delay: 0.4s;">
+                        <span class="fs-1 fw-black opacity-20 d-block mb-2">02</span>
+                        <h4 class="fw-bold mb-3">Pricing Strategy</h4>
+                        <p class="opacity-75 leading-relaxed">Enter the base unit price. You can adjust discounts and tax settings in the advanced panel later.</p>
+                    </div>
+                    <div class="guide-item animate-slide-in-right" style="animation-delay: 0.6s;">
+                        <span class="fs-1 fw-black opacity-20 d-block mb-2">03</span>
+                        <h4 class="fw-bold mb-3">High Quality Media</h4>
+                        <p class="opacity-75 leading-relaxed">Upload a clear product image with a solid background (preferably white) for the best catalog appearance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        :root {
+            --p-indigo: #4f46e5;
+            --p-indigo-light: #f5f3ff;
+            --p-indigo-200: #c7d2fe;
+        }
+
+        .container.max-w-4xl { max-width: 900px; }
+        .bg-indigo { background: var(--p-indigo); }
+        .text-indigo { color: var(--p-indigo); }
+        .bg-light-soft { background: #f8fafc; }
+        .fw-black { font-weight: 900; }
+        
+        .glass-card { background: white; border: 1px solid rgba(0,0,0,0.05); }
+        .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); }
+        
+        .form-control:focus, .form-select:focus { border-color: var(--p-indigo); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+        .upload-zone { transition: all 0.3s; border-style: dashed !important; cursor: pointer; }
+        .hover-indigo-light:hover { background: var(--p-indigo-light); border-color: var(--p-indigo) !important; }
+        
+        .max-h-150 { max-height: 150px; }
+        .cursor-pointer { cursor: pointer; }
+        .leading-relaxed { line-height: 1.6; }
+        
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+        @@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .animate-slide-in-right { animation: slideInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        @@keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById('imageInput').onchange = function (evt) {
+            const [file] = this.files;
+            if (file) {
+                document.getElementById('previewImg').src = URL.createObjectURL(file);
+                document.getElementById('imagePreview').classList.remove('d-none');
+                document.getElementById('uploadPlaceholder').classList.add('d-none');
+            }
+        };
+
+        document.getElementById('removeImg').onclick = function() {
+            document.getElementById('imageInput').value = "";
+            document.getElementById('imagePreview').classList.add('d-none');
+            document.getElementById('uploadPlaceholder').classList.remove('d-none');
+        };
+    </script>
+}
